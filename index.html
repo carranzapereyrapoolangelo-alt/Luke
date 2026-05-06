@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Promedio de Notas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contenedor {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Promedio de Notas</h1>
+
+        <input type="number" id="n1" placeholder="Curso 1"><br>
+        <input type="number" id="n2" placeholder="Curso 2"><br>
+        <input type="number" id="n3" placeholder="Curso 3"><br>
+        <input type="number" id="n4" placeholder="Curso 4"><br>
+        <input type="number" id="n5" placeholder="Curso 5"><br>
+        <input type="number" id="n6" placeholder="Curso 6"><br>
+        <input type="number" id="n7" placeholder="Curso 7"><br>
+        <input type="number" id="n8" placeholder="Curso 8"><br>
+
+        <button onclick="calcularPromedio()">Calcular Promedio</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcularPromedio() {
+            let suma = 0;
+
+            for (let i = 1; i <= 8; i++) {
+                let nota = parseFloat(document.getElementById("n" + i).value) || 0;
+                suma += nota;
+            }
+
+            let promedio = suma / 8;
+
+            let mensaje = "Promedio: " + promedio.toFixed(2);
+
+            if (promedio >= 13) {
+                mensaje += " ✅ Aprobado";
+            } else {
+                mensaje += " ❌ Desaprobado";
+            }
+
+            document.getElementById("resultado").innerHTML = mensaje;
+        }
+    </script>
+
+</body>
+</html>
